@@ -1,0 +1,43 @@
+[project]
+name = "audio_looper"
+version = "0.1.0"
+description = "A multi-track audio looper with independent BPM control"
+authors = [{name = "Audio Looper Team", email = "team@audiolooper.example.com"}]
+license = {text = "MIT"}
+requires-python = ">=3.8"
+dependencies = [
+    "sounddevice>=0.4.6",
+    "numpy>=1.24.0",
+    "toga>=0.4.0",
+]
+
+[project.scripts]
+audio-looper = "audio_looper.__main__:main"
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.briefcase]
+project_name = "Audio Looper"
+bundle = "com.audiolooper"
+version = "0.1.0"
+url = "https://audiolooper.example.com"
+license = "MIT"
+author = "Audio Looper Team"
+author_email = "team@audiolooper.example.com"
+
+[tool.briefcase.app.audio_looper]
+formal_name = "Audio Looper"
+description = "A multi-track audio looper with independent BPM control"
+sources = ["src/audio_looper"]
+requires = [
+    "sounddevice>=0.4.6",
+    "numpy>=1.24.0",
+]
